@@ -7,6 +7,25 @@
 #include "mmu.h"
 #include "proc.h"
 
+int readcount = 0;
+
+int
+sys_getreadcount(void)
+{
+  int reset;
+  int count;
+
+  if(argint(0, &reset) < 0)
+    return -1;
+
+  count = readcount;
+
+  if(reset)
+    readcount = 0;
+
+  return count;
+}
+
 int
 sys_fork(void)
 {
